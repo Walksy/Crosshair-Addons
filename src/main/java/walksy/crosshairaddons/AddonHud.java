@@ -1,7 +1,9 @@
 package walksy.crosshairaddons;
 
 import main.walksy.lib.api.hud.HudElement;
+import main.walksy.lib.core.hud.HudSpace;
 import main.walksy.lib.core.render.WLGraphics2D;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 
@@ -18,7 +20,26 @@ public final class AddonHud implements HudElement {
 
     @Override
     public void render(final WLGraphics2D graphics, final float x, final float y, final float scale, final boolean editing) {
-        this.element.render(graphics, x, y, scale, editing);
+        // Without a world the HUD editor draws its own uncentered reference crosshair, so only follow the real one
+        final Minecraft client = Minecraft.getInstance();
+        final HudSpace space = CrosshairCenter.enabled() && client.player != null && client.level != null ? this.space() : null;
+        if (space == null) {
+            this.element.render(graphics, x, y, scale, editing);
+            return;
+        }
+        // Only shift on the axes where this icon is anchored to the screen center
+        final float dx = space.anchorX() == 0.5f ? CrosshairCenter.offsetX() : 0f;
+        final float dy = space.anchorY() == 0.5f ? CrosshairCenter.offsetY() : 0f;
+        this.element.render(graphics, x + dx, y + dy, scale, editing);
+    }
+
+    private HudSpace space() {
+        for (final HudSpace space : CrosshairAddons.addonSpaces()) {
+            if (space.element() == this) {
+                return space;
+            }
+        }
+        return null;
     }
 
     @Override

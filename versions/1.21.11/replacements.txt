@@ -1,2 +1,3 @@
 case GuiSpriteScaling\.Stretch _ -> => case GuiSpriteScaling.Stretch stretch ->
 \bGuiGraphicsExtractor\b => GuiGraphics
+"extractCrosshair" => "renderCrosshair"
