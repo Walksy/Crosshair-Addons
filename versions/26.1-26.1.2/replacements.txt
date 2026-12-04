@@ -1,0 +1,2 @@
+import net\.minecraft\.client\.gui\.Hud; => import net.minecraft.client.gui.Gui;
+@Mixin\(Hud\.class\) => @Mixin(Gui.class)

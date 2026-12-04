@@ -214,6 +214,17 @@ repositories {
     }
 }
 
+// Loom forces org.lwjgl onto Maven Central for versions like 26.2 whose manifest only lists classified LWJGL entries,
+// and Central has no Mojang builds, so fall back to the matching upstream release
+configurations.configureEach {
+    resolutionStrategy.eachDependency { details ->
+        def version = details.requested.version
+        if (details.requested.group == 'org.lwjgl' && version != null && version.contains('-mojang-')) {
+            details.useVersion(version.substring(0, version.indexOf('-mojang-')))
+        }
+    }
+}
+
 if (neoforge) {
     def libraryProps = new Properties()
     def libraryPropsFile = rootProject.file('../WalksyLib/gradle.properties')
