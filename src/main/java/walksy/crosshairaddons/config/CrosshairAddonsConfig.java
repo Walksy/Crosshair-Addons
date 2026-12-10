@@ -13,6 +13,7 @@ import main.walksy.lib.api.config.value.PixelGridAnimation;
 import main.walksy.lib.core.hud.HudEditScreen;
 import main.walksy.lib.api.config.PathUtils;
 import walksy.crosshairaddons.CrosshairAddons;
+import walksy.crosshairaddons.CrosshairCenter;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -168,7 +169,7 @@ public final class CrosshairAddonsConfig implements WalksyLibApi {
             .category(Category.builder("General")
                 .group(OptionGroup.builder("General")
                     .option(toggle("Mod Enabled", "Mod Enabled", () -> modEnabled, true, value -> modEnabled = value, () -> true))
-                    .option(toggle("Center Crosshair", "Center Crosshair", () -> centerCrosshair, true, value -> centerCrosshair = value, () -> true, "Fix vanilla drawing the crosshair a pixel or two off the true center of the screen"))
+                    .option(toggle("Center Crosshair", "Center Crosshair", () -> centerCrosshair, true, value -> centerCrosshair = value, () -> !CrosshairCenter.deferToOtherMod(),"Fix vanilla drawing the crosshair a pixel or two off the true center of the screen"))
                     .option(Options.ofNumber("Attack Indicator Gap", () -> attackIndicatorGap, -2, value -> attackIndicatorGap = value)
                         .range(-5, 10, 1)
                         .saveKey("Vanilla Attack Indicator Gap")

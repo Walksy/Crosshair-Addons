@@ -31,8 +31,5 @@
 		"java": ">=${java_version}",
 		"fabric-api": "*",
     "walksylib": ">=2.0.1"
-  },
-  "breaks": {
-    "centered-crosshair": "*"
-  }
+	}
 }
