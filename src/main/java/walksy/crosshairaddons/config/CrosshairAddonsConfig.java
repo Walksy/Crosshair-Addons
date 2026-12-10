@@ -21,7 +21,7 @@ import java.util.function.Supplier;
 
 public final class CrosshairAddonsConfig implements WalksyLibApi {
     public static boolean modEnabled = true;
-    public static boolean centerCrosshair = true;
+    public static boolean centerCrosshair = false;
     public static int attackIndicatorGap = -2;
 
     public static boolean environmentBlend = true;
