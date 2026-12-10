@@ -20,14 +20,12 @@ public final class AddonHud implements HudElement {
 
     @Override
     public void render(final WLGraphics2D graphics, final float x, final float y, final float scale, final boolean editing) {
-        // Without a world the HUD editor draws its own uncentered reference crosshair, so only follow the real one
         final Minecraft client = Minecraft.getInstance();
-        final HudSpace space = CrosshairCenter.enabled() && client.player != null && client.level != null ? this.space() : null;
+        final HudSpace space = CrosshairCenter.iconsShifted() && client.player != null && client.level != null ? this.space() : null;
         if (space == null) {
             this.element.render(graphics, x, y, scale, editing);
             return;
         }
-        // Only shift on the axes where this icon is anchored to the screen center
         final float dx = space.anchorX() == 0.5f ? CrosshairCenter.offsetX() : 0f;
         final float dy = space.anchorY() == 0.5f ? CrosshairCenter.offsetY() : 0f;
         this.element.render(graphics, x + dx, y + dy, scale, editing);
@@ -58,6 +56,10 @@ public final class AddonHud implements HudElement {
     }
 
     public boolean snapScale() {
+        return true;
+    }
+
+    public boolean drawsWithCrosshair() {
         return true;
     }
 

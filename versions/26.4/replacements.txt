@@ -1,0 +1,2 @@
+com\.mojang\.renderpearl\.api\.pipeline\.RenderPipeline\b => com.mojang.blaze3d.pipeline.RenderPipeline
+Lcom/mojang/renderpearl/api/pipeline/RenderPipeline; => Lcom/mojang/blaze3d/pipeline/RenderPipeline;
